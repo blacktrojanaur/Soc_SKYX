@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Automation Engine — Dashboard</title>
+  <meta name="description" content="SOC Automation Engine v2.0 — Real-time URL threat intelligence dashboard. Monitor inbox, view alerts, manage blocklist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ─── SIDEBAR ──────────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">🛡️</span>
+    <div class="logo-text">
+      <span class="logo-title">SOC Engine</span>
+      <span class="logo-version">v2.0.0</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-view="overview" id="nav-overview">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Overview</span>
+    </a>
+    <a href="#" class="nav-item" data-view="alerts" id="nav-alerts">
+      <span class="nav-icon">🚨</span>
+      <span class="nav-label">Alerts</span>
+      <span class="nav-badge" id="sidebar-alert-count">0</span>
+    </a>
+    <a href="#" class="nav-item" data-view="blocklist" id="nav-blocklist">
+      <span class="nav-icon">🔒</span>
+      <span class="nav-label">Blocklist</span>
+    </a>
+    <a href="#" class="nav-item" data-view="report" id="nav-report">
+      <span class="nav-icon">📄</span>
+      <span class="nav-label">Report</span>
+    </a>
+    <a href="#" class="nav-item" data-view="inbox" id="nav-inbox">
+      <span class="nav-icon">📥</span>
+      <span class="nav-label">Inbox</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="engine-status">
+      <span class="status-dot" id="engine-status-dot"></span>
+      <span class="status-text" id="engine-status-text">Connecting…</span>
+    </div>
+    <div class="last-updated" id="last-updated-sidebar">—</div>
+  </div>
+</aside>
+
+<!-- ─── MAIN ──────────────────────────────────────────────────────── -->
+<div class="main-wrapper">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="topbar-title">SOC Automation Engine</h1>
+      <div class="live-badge" id="live-badge">
+        <span class="live-dot"></span>
+        LIVE
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-time" id="topbar-time">—</div>
+      <button class="btn btn-primary" id="btn-refresh" onclick="refreshAll()">
+        <span id="refresh-icon">↻</span> Refresh
+      </button>
+    </div>
+  </header>
+
+  <!-- ── VIEW: OVERVIEW ─────────────────────────────────────────── -->
+  <main class="view active" id="view-overview">
+
+    <!-- STAT CARDS -->
+    <section class="stats-grid">
+      <div class="stat-card stat-blue" id="card-emails">
+        <div class="stat-icon">📧</div>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-emails">—</div>
+          <div class="stat-label">Emails Scanned</div>
+        </div>
+        <div class="stat-glow"></div>
+      </div>
+
+      <div class="stat-card stat-purple" id="card-urls">
+        <div class="stat-icon">🔗</div>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-urls">—</div>
+          <div class="stat-label">URLs Analyzed</div>
+        </div>
+        <div class="stat-glow"></div>
+      </div>
+
+      <div class="stat-card stat-red" id="card-threats">
+        <div class="stat-icon">🚨</div>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-threats">—</div>
+          <div class="stat-label">Threats Detected</div>
+        </div>
+        <div class="stat-glow"></div>
+      </div>
+
+      <div class="stat-card stat-orange" id="card-blocked">
+        <div class="stat-icon">🔒</div>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-blocked">—</div>
+          <div class="stat-label">URLs Blocked</div>
+        </div>
+        <div class="stat-glow"></div>
+      </div>
+    </section>
+
+    <!-- ALERTS + BLOCKLIST SPLIT -->
+    <section class="split-section">
+
+      <!-- Recent Alerts table -->
+      <div class="panel" id="panel-alerts-overview">
+        <div class="panel-header">
+          <h2 class="panel-title">🚨 Recent Alerts</h2>
+          <span class="panel-count" id="overview-alert-count">0 threats</span>
+        </div>
+        <div class="panel-body">
+          <div class="table-wrapper">
+            <table class="threat-table" id="alerts-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>URL</th>
+                  <th>Level</th>
+                  <th>Source</th>
+                  <th>Sender</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-tbody">
+                <tr class="empty-row">
+                  <td colspan="5">No alerts yet — inbox is clean ✅</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Blocklist -->
+      <div class="panel panel-narrow" id="panel-blocklist-overview">
+        <div class="panel-header">
+          <h2 class="panel-title">🔒 Blocklist</h2>
+          <span class="panel-count" id="overview-block-count">0 entries</span>
+        </div>
+        <div class="panel-body">
+          <div class="blocklist-mini" id="blocklist-mini">
+            <div class="empty-state">Blocklist empty</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ENGINE INFO FOOTER -->
+    <section class="info-bar">
+      <div class="info-item">
+        <span class="info-label">Engine</span>
+        <span class="info-value mono">SOC Automation Engine v2.0.0</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Last Scan</span>
+        <span class="info-value mono" id="info-last-scan">—</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Inbox</span>
+        <span class="info-value mono" id="info-inbox-count">—</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Reports</span>
+        <span class="info-value mono" id="info-report-count">—</span>
+      </div>
+    </section>
+
+  </main><!-- /view-overview -->
+
+  <!-- ── VIEW: ALERTS ───────────────────────────────────────────── -->
+  <main class="view" id="view-alerts">
+    <div class="view-header">
+      <h2>🚨 All Alerts</h2>
+      <span class="view-count" id="full-alert-count">—</span>
+    </div>
+    <div class="panel">
+      <div class="panel-body">
+        <div class="table-wrapper">
+          <table class="threat-table full-table" id="full-alerts-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>URL</th>
+                <th>Level</th>
+                <th>Source File</th>
+                <th>Sender</th>
+                <th>Subject</th>
+              </tr>
+            </thead>
+            <tbody id="full-alerts-tbody">
+              <tr class="empty-row"><td colspan="6">No alerts recorded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── VIEW: BLOCKLIST ────────────────────────────────────────── -->
+  <main class="view" id="view-blocklist">
+    <div class="view-header">
+      <h2>🔒 Blocklist</h2>
+      <span class="view-count" id="blocklist-view-count">—</span>
+    </div>
+    <div class="panel">
+      <div class="panel-body">
+        <div class="search-bar">
+          <input type="text" id="blocklist-search" placeholder="🔍  Filter URLs…" oninput="filterBlocklist()" />
+        </div>
+        <div class="table-wrapper">
+          <table class="threat-table full-table" id="blocklist-full-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Blocked URL</th>
+                <th>Reason / Note</th>
+              </tr>
+            </thead>
+            <tbody id="blocklist-tbody">
+              <tr class="empty-row"><td colspan="3">Blocklist is empty.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── VIEW: REPORT ───────────────────────────────────────────── -->
+  <main class="view" id="view-report">
+    <div class="view-header">
+      <h2>📄 Investigation Report</h2>
+      <a href="/api/report" target="_blank" class="btn btn-ghost">Open Raw ↗</a>
+    </div>
+    <div class="panel">
+      <div class="panel-body report-body">
+        <div id="report-content" class="markdown-render">Loading report…</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── VIEW: INBOX ────────────────────────────────────────────── -->
+  <main class="view" id="view-inbox">
+    <div class="view-header">
+      <h2>📥 Inbox</h2>
+      <span class="view-count" id="inbox-view-count">—</span>
+    </div>
+    <div class="panel">
+      <div class="panel-body">
+        <p class="inbox-hint">Drop <strong>.json</strong> or <strong>.eml</strong> files into the <code>inbox/</code> folder, then run <code>python soc_monitor.py</code> to process them.</p>
+        <div class="table-wrapper">
+          <table class="threat-table full-table" id="inbox-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Filename</th>
+              </tr>
+            </thead>
+            <tbody id="inbox-tbody">
+              <tr class="empty-row"><td colspan="2">Inbox is empty.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:1.5rem;">
+      <div class="panel-header"><h2 class="panel-title">⌨️ Quick Commands</h2></div>
+      <div class="panel-body">
+        <div class="cmd-list">
+          <div class="cmd-item"><code>python soc_monitor.py</code><span>Single-pass scan</span></div>
+          <div class="cmd-item"><code>python soc_monitor.py watch</code><span>Continuous monitor (Ctrl+C to stop)</span></div>
+          <div class="cmd-item"><code>python soc_monitor.py url &lt;url&gt;</code><span>Analyze a specific URL</span></div>
+          <div class="cmd-item"><code>python soc_monitor.py stats</code><span>Print statistics</span></div>
+          <div class="cmd-item"><code>python triage.py &lt;url&gt;</code><span>Manually block a URL</span></div>
+          <div class="cmd-item"><code>python dashboard_server.py</code><span>Start this dashboard</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div><!-- /main-wrapper -->
+
+<script src="app.js"></script>
+</body>
+</html>

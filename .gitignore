@@ -1,0 +1,47 @@
+# ─── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Environment / Secrets ────────────────────────────────────────
+.env
+.env.local
+config.json          # Contains real credentials — use config.example.json as template
+
+# ─── SOC Engine Runtime Files (auto-generated) ────────────────────
+.processed_emails.log   # tracks which emails have been scanned
+.fetched_ids.log        # tracks which real emails have been fetched
+.stats.json             # live statistics — regenerated on each run
+.alerts.json            # alert feed — regenerated on each run
+blocklist.txt           # your personal blocklist — exclude from public repo
+artifacts/              # generated investigation reports
+
+# ─── Inbox (keep the folder, exclude contents) ────────────────────
+inbox/*
+!inbox/.gitkeep         # preserve the empty folder in git
+
+# ─── OS Junk ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# ─── Editor / IDE ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.cursor/
+
+# ─── Virtual Environments ─────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/

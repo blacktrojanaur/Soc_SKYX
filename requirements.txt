@@ -1,0 +1,21 @@
+# SOC Automation Engine — Python Dependencies
+# Core engine uses Python stdlib only (no pip required for basic use)
+# Install optional packages below for enhanced features
+
+# ── Optional: Enhanced HTTP with SSL verification ──────────────
+# requests>=2.31.0        # Uncomment if you want requests over urllib
+
+# ── Optional: Email parsing for complex .eml files ────────────
+# mail-parser>=3.15.0     # Uncomment for full RFC 2822 parsing
+
+# ── Optional: YAML config support ─────────────────────────────
+# pyyaml>=6.0             # Uncomment if you switch config.json → config.yaml
+
+# ── Optional: Desktop notifications ───────────────────────────
+# plyer>=2.1.0            # Uncomment for OS-level threat alerts
+
+# ── Optional: Async inbox watching ────────────────────────────
+# watchdog>=3.0.0         # Uncomment for event-driven (faster) inbox watching
+
+# ── All core features work with NO pip installs ────────────────
+# Python 3.10+ required

@@ -1,0 +1,13 @@
+# SOC Blocklist — managed by soc_monitor.py + triage.py
+# Format: <url>  # reason | timestamp
+# ─────────────────────────────────────────────────────
+http://malicious-example.com/login  # MALICIOUS | SOCRadar: Malware | Heuristic Score: 90/100 | added 2026-04-20 23:30:00
+https://some-bad-url.com  # added 2026-04-20 23:38:22
+http://paypa1-secure.tk/verify/account?token=xK92mP  # added 2026-04-20 23:56:21
+http://accounts-paypa1.ml/signin?next=/confirm  # added 2026-04-20 23:56:22
+http://micro5oft-account.xyz/login/secure?verify=true&id=usr8821  # added 2026-04-20 23:56:29
+http://amazon-prize-club.top/claim?winner=true&session=a9f2c1  # added 2026-04-20 23:56:35
+https://6y5ejqtl.r.ap-south-1.awstrack.me/L0/https:%2F%2Frazorpay.com%2Fsupport%2Fpayments%2Freport-merchant%2F%3Fe=cGF5X1NlVGk0QURGcG1LbER4%26s=dHhuX2NvbmZpcm1fbWFpbA==%26m=YW1iYXJiYW5zYWw3MkBnbWFpbC5jb20=/1/0109019d9a59dbb4-da41b14c-56bf-4e7d-8437-8d7ea6ab8b3c-000000/E4PLBIfz_dgfY0b4CWMyXtNHO20=255\  # added 2026-04-21 00:08:24
+https://6y5ejqtl.r.ap-south-1.awstrack.me/L0/https:%2F%2Frazorpay.com%2Fsupport%2Fpayments%2Freport-merchant%2F%3Fe=cGF5X1NlVGk0QURGcG1LbER4%26s=dHhuX2NvbmZpcm1fbWFpbA==%26m=YW1iYXJiYW5zYWw3MkBnbWFpbC5jb20=/1/0109019d9a59dbb4-da41b14c-56bf-4e7d-8437-8d7ea6ab8b3c-000000/E4PLBIfz_dgfY0b4CWMyXtNHO20=255  # added 2026-04-21 00:08:27
+https://accounts.google.com/AccountChooser?Email=ambarbansal72@gmail.com&continue=https://myaccount.google.com/alert/nt/1776710173964?rfn%3D20%26rfnc%3D1%26eid%3D4697626985033087757%26et%3D0  # added 2026-04-21 00:13:18
+https://accounts.google.com/AccountChooser?Email=ambarbansal2@gmail.com&continue=https://myaccount.google.com/alert/nt/1775766649000?rfn%3D325%26rfnc%3D1%26eid%3D3985728734462741787%26et%3D1  # added 2026-04-21 00:15:27

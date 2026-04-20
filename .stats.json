@@ -1,0 +1,74 @@
+{
+  "emails_scanned": 59,
+  "urls_analyzed": 1619,
+  "threats_detected": 8,
+  "urls_blocked": 0,
+  "last_scan": "2026-04-20T18:55:37.844771+00:00",
+  "first_run": "2026-04-20T18:24:39.922484+00:00",
+  "recent_alerts": [
+    {
+      "timestamp": "2026-04-20T18:45:27.645048+00:00",
+      "url": "https://accounts.google.com/AccountChooser?Email=ambarbansal2@gmail.com&continue=https://myaccount.google.com/alert/nt/1775766649000?rfn%3D325%26rfnc%3D1%26eid%3D3985728734462741787%26et%3D1",
+      "threat_level": "MEDIUM",
+      "source_file": "email_4343_Security_alert_for_ambarbansal2_gmail_co.json",
+      "sender": "Google <no-reply@accounts.google.com>",
+      "subject": "Security alert for ambarbansal2@gmail.com"
+    },
+    {
+      "timestamp": "2026-04-20T18:43:18.227108+00:00",
+      "url": "https://accounts.google.com/AccountChooser?Email=ambarbansal72@gmail.com&continue=https://myaccount.google.com/alert/nt/1776710173964?rfn%3D20%26rfnc%3D1%26eid%3D4697626985033087757%26et%3D0",
+      "threat_level": "MEDIUM",
+      "source_file": "email_4401_Security_alert.json",
+      "sender": "Google <no-reply@accounts.google.com>",
+      "subject": "Security alert"
+    },
+    {
+      "timestamp": "2026-04-20T18:38:27.283895+00:00",
+      "url": "https://6y5ejqtl.r.ap-south-1.awstrack.me/L0/https:%2F%2Frazorpay.com%2Fsupport%2Fpayments%2Freport-merchant%2F%3Fe=cGF5X1NlVGk0QURGcG1LbER4%26s=dHhuX2NvbmZpcm1fbWFpbA==%26m=YW1iYXJiYW5zYWw3MkBnbWFpbC5jb20=/1/0109019d9a59dbb4-da41b14c-56bf-4e7d-8437-8d7ea6ab8b3c-000000/E4PLBIfz_dgfY0b4CWMyXtNHO20=255",
+      "threat_level": "MEDIUM",
+      "source_file": "email_4384_Payment_successful_for_CATERING_CARE.json",
+      "sender": "Payments <no-reply@razorpay.com>",
+      "subject": "Payment successful for CATERING CARE"
+    },
+    {
+      "timestamp": "2026-04-20T18:38:24.187840+00:00",
+      "url": "https://6y5ejqtl.r.ap-south-1.awstrack.me/L0/https:%2F%2Frazorpay.com%2Fsupport%2Fpayments%2Freport-merchant%2F%3Fe=cGF5X1NlVGk0QURGcG1LbER4%26s=dHhuX2NvbmZpcm1fbWFpbA==%26m=YW1iYXJiYW5zYWw3MkBnbWFpbC5jb20=/1/0109019d9a59dbb4-da41b14c-56bf-4e7d-8437-8d7ea6ab8b3c-000000/E4PLBIfz_dgfY0b4CWMyXtNHO20=255\\",
+      "threat_level": "MEDIUM",
+      "source_file": "email_4384_Payment_successful_for_CATERING_CARE.json",
+      "sender": "Payments <no-reply@razorpay.com>",
+      "subject": "Payment successful for CATERING CARE"
+    },
+    {
+      "timestamp": "2026-04-20T18:26:35.774631+00:00",
+      "url": "http://amazon-prize-club.top/claim?winner=true&session=a9f2c1",
+      "threat_level": "MEDIUM",
+      "source_file": "phish_amazon_prize.json",
+      "sender": "winner@amazon-prize-club.top",
+      "subject": "Congratulations! You've won an Amazon Gift Card"
+    },
+    {
+      "timestamp": "2026-04-20T18:26:29.193202+00:00",
+      "url": "http://micro5oft-account.xyz/login/secure?verify=true&id=usr8821",
+      "threat_level": "HIGH",
+      "source_file": "phish_microsoft.json",
+      "sender": "no-reply@micro5oft-account.xyz",
+      "subject": "Urgent: Suspicious sign-in to your Microsoft account"
+    },
+    {
+      "timestamp": "2026-04-20T18:26:22.692366+00:00",
+      "url": "http://accounts-paypa1.ml/signin?next=/confirm",
+      "threat_level": "MEDIUM",
+      "source_file": "phish_paypal.json",
+      "sender": "security-alert@paypa1-secure.tk",
+      "subject": "Your PayPal account has been limited"
+    },
+    {
+      "timestamp": "2026-04-20T18:26:21.825630+00:00",
+      "url": "http://paypa1-secure.tk/verify/account?token=xK92mP",
+      "threat_level": "MEDIUM",
+      "source_file": "phish_paypal.json",
+      "sender": "security-alert@paypa1-secure.tk",
+      "subject": "Your PayPal account has been limited"
+    }
+  ]
+}

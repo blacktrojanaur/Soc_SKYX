@@ -1,0 +1,89 @@
+{
+  "_readme": "Copy this file to config.json and fill in your values. NEVER commit config.json to git.",
+  "_version": "2.0.0",
+
+  "engine": {
+    "name": "SOC Automation Engine",
+    "version": "2.0.0",
+    "log_level": "INFO",
+    "poll_interval_seconds": 5,
+    "threat_score_high": 80,
+    "threat_score_medium": 50,
+    "auto_block": true,
+    "auto_report": true
+  },
+
+  "paths": {
+    "inbox_dir": "inbox",
+    "blocklist_file": "blocklist.txt",
+    "artifacts_dir": "artifacts",
+    "report_file": "artifacts/Investigation_Report.md",
+    "processed_log": ".processed_emails.log",
+    "stats_file": ".stats.json",
+    "alerts_file": ".alerts.json"
+  },
+
+  "threat_intel": {
+    "virustotal": {
+      "enabled": true,
+      "api_key_env": "VIRUSTOTAL_API_KEY",
+      "api_url": "https://www.virustotal.com/api/v3/urls",
+      "timeout_seconds": 5
+    },
+    "phishtank": {
+      "enabled": false,
+      "api_key_env": "PHISHTANK_API_KEY",
+      "api_url": "https://checkurl.phishtank.com/checkurl/",
+      "timeout_seconds": 5
+    },
+    "urlhaus": {
+      "enabled": true,
+      "api_url": "https://urlhaus-api.abuse.ch/v1/url/",
+      "timeout_seconds": 5
+    }
+  },
+
+  "heuristics": {
+    "enabled": true,
+    "known_bad_domains": [
+      "malicious-example.com",
+      "phishing-test.com",
+      "scam-site.com",
+      "evil-corp.net",
+      "badactor.xyz",
+      "fakebank.tk"
+    ],
+    "suspicious_tlds": [".tk", ".ml", ".ga", ".cf", ".gq", ".xyz", ".top", ".club", ".online", ".site"],
+    "high_risk_keywords": [
+      "login", "signin", "verify", "update", "secure", "account",
+      "banking", "paypal", "ebay", "amazon", "microsoft", "apple",
+      "password", "credential", "wallet", "urgent", "click", "confirm"
+    ]
+  },
+
+  "dashboard": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 8080,
+    "auto_open_browser": true
+  },
+
+  "notifications": {
+    "console": true,
+    "sound": false
+  },
+
+  "email_account": {
+    "_help": "Fill in your real email credentials. Use an App Password for Gmail/Outlook.",
+    "_gmail_help": "Get App Password: myaccount.google.com → Security → 2-Step Verification → App Passwords",
+    "_outlook_help": "Enable IMAP: Outlook Settings → Mail → Sync email → IMAP enabled",
+
+    "address":      "",
+    "password":     "",
+    "imap_host":    "",
+    "imap_port":    993,
+    "folder":       "INBOX",
+    "fetch_limit":  20,
+    "unread_only":  true
+  }
+}
